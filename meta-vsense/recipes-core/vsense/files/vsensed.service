@@ -1,0 +1,15 @@
+[Unit]
+Description=V-SENSE Profiling Daemon
+After=network.target
+Requires=systemd-modules-load.service
+
+[Service]
+Type=simple
+ExecStartPre=/sbin/modprobe vsense
+ExecStart=/usr/bin/vsensed
+Restart=on-failure
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
